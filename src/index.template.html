@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a1c">
+<meta name="format-detection" content="telephone=no">
+<title>跨年心愿来信 · 想更懂你一点</title>
+<meta name="description" content="一份只写给你的跨年小问卷：十二个关于你的小问题，答完以后，把 2027 心愿单交给我。">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141b3f'/%3E%3Cpath d='M32 9l6.4 16.1L55 32l-16.6 6.9L32 55l-6.4-16.1L9 32l16.6-6.9z' fill='%23e6bd7a'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 心愿来信">
+<meta property="og:url" content="https://ling-prince.github.io/new-year-wishlist/">
+<meta property="og:title" content="跨年心愿来信 · 想更懂你一点">
+<meta property="og:description" content="十二个关于你的小问题，一份只属于我们的 2027 心愿单。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ling-prince.github.io/new-year-wishlist/share-thumb.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="跨年心愿来信 · 想更懂你一点">
+<meta name="twitter:description" content="十二个关于你的小问题，一份只属于我们的 2027 心愿单。">
+<meta name="twitter:image" content="https://ling-prince.github.io/new-year-wishlist/share-thumb.jpg">
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body data-view="landing">
+<div class="wechat-share-seed" aria-hidden="true"><img src="share-thumb.jpg" alt="" width="300" height="300"></div>
+
+<div class="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="stars" id="starfield"></div>
+  <span class="shooting shooting-a"></span>
+  <span class="shooting shooting-b"></span>
+  <div class="sky-glow"></div>
+</div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<button class="music-btn" id="musicBtn" type="button" aria-label="播放背景音乐" aria-pressed="false">
+  <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="music-off" aria-hidden="true">♪</span>
+</button>
+
+<main class="app" id="app">
+  <!-- ============ LANDING ============ -->
+  <section class="view landing" data-view="landing" id="landingView" aria-labelledby="landingTitle">
+    <p class="masthead"><span class="rule"></span><span>FOR YOU · 2026 → 2027</span><span class="rule"></span></p>
+    <h1 class="hero-title" id="landingTitle">在跨年之前，<br><span class="accent">我想更懂你一点</span></h1>
+    <p class="hero-sub">十二个关于你的小问题，没有标准答案。<br>选你第一眼心动的就好。</p>
+
+    <button class="envelope-button" id="openEnvelopeBtn" type="button" aria-label="拆开给你的跨年来信">
+      <span class="envelope" id="envelope" aria-hidden="true">
+        <span class="env-back"></span>
+        <span class="env-letter">
+          <span class="env-letter-inner">
+            <span class="env-letter-to">TO · <b id="envTo"></b></span>
+            <span class="env-letter-title">2027 心愿来信</span>
+            <span class="env-letter-rule"></span>
+            <span class="env-letter-note">十二个关于你的小问题<br>等你慢慢回答</span>
+            <span class="env-letter-year">2027</span>
+          </span>
+        </span>
+        <span class="env-front"></span>
+        <span class="env-stamp">
+          <span class="env-stamp-inner">
+            <span class="stamp-top">NEW YEAR</span>
+            <span class="stamp-year">2027</span>
+            <span class="stamp-bottom">FOR YOU</span>
+          </span>
+        </span>
+        <span class="env-postmark"><span>31 DEC<br>2026</span></span>
+        <span class="env-recipient">To <b id="envRecipient"></b></span>
+        <span class="env-flap-wrap"><span class="env-flap"><span class="flap-face flap-front"></span><span class="flap-face flap-back"></span></span></span>
+        <span class="env-seal"><span class="seal-star">✦</span></span>
+      </span>
+      <span class="open-hint">轻触信封 · 拆开来信 <span class="hint-arrow" aria-hidden="true">→</span></span>
+    </button>
+
+    <footer class="landing-foot">
+      <div class="countdown" id="countdown"></div>
+      <p class="landing-sign">FROM · <span id="landingFrom"></span></p>
+    </footer>
+    <noscript><p class="noscript">这封来信需要 JavaScript 才能拆开，请用 Safari 或 Chrome 打开。</p></noscript>
+  </section>
+
+  <!-- ============ LETTER ============ -->
+  <section class="view letter-view" data-view="letter" id="letterView" hidden aria-labelledby="letterHeading">
+    <article class="letter-paper">
+      <span class="paper-star paper-star-a" aria-hidden="true">✦</span>
+      <span class="paper-star paper-star-b" aria-hidden="true">✦</span>
+      <div class="letter-seal" aria-hidden="true"><span>2027</span></div>
+      <p class="letter-overline">A LETTER FOR YOU</p>
+      <h2 class="letter-heading" id="letterHeading">亲爱的<span id="letterTo"></span>：</h2>
+      <div class="letter-body">
+        <p>见字如面。</p>
+        <p>在跨年之前，想借十二个小问题，更了解你一点。</p>
+        <p>关于你喜欢的口味、偏爱的花、想去的地方，还有累的时候想被怎样抱紧——那些我好像知道、又还没完全知道的小事，都想听你亲口告诉我。</p>
+        <p>这不是考试，不用想太久。第一反应就很珍贵，不想回答的也可以跳过。答完以后，你会得到一张自己的 <strong>2027 心愿单</strong>，把它交给我，我会认真收好。</p>
+        <p>新的一年，想比去年更懂你一点。</p>
+      </div>
+      <p class="letter-sign">—— <span id="letterFrom"></span><span class="letter-date" id="letterDate"></span></p>
+      <div class="letter-actions">
+        <button class="btn btn-primary" id="startBtn" type="button"><span id="startBtnLabel">开始回答</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
+        <button class="link-btn" id="restartBtn" type="button" hidden>重新开始</button>
+      </div>
+    </article>
+    <p class="view-footnote">2026 → 2027 · 只想更懂你一点</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="view quiz-view" data-view="quiz" id="quizView" hidden aria-labelledby="qTitle">
+    <header class="quiz-top">
+      <div class="quiz-top-row">
+        <span class="quiz-brand">2027 · 心愿来信</span>
+        <span class="quiz-step" id="quizStep">Q 01 <i>/ 12</i></span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="progressBar">
+        <span class="progress-fill" id="progressFill"></span>
+        <span class="progress-star" id="progressStar" aria-hidden="true">✦</span>
+      </div>
+    </header>
+    <div class="quiz-shell">
+      <article class="q-card" id="qCard">
+        <div class="q-top">
+          <span class="q-tag" id="qTag"></span>
+          <span class="q-count" id="qCount"></span>
+        </div>
+        <h2 class="q-title" id="qTitle" tabindex="-1"></h2>
+        <p class="q-desc" id="qDesc"></p>
+        <div class="q-options" id="qOptions" role="group" aria-labelledby="qTitle"></div>
+        <div class="q-textwrap" id="qTextWrap" hidden>
+          <label class="q-textlabel" id="qTextLabel" for="qText"></label>
+          <div class="q-input-shell">
+            <textarea class="q-input" id="qText" rows="1" autocomplete="off" spellcheck="false"></textarea>
+            <span class="q-counter" id="qCounter" aria-hidden="true"></span>
+          </div>
+          <p class="q-error" id="qError" role="alert" hidden></p>
+        </div>
+        <div class="q-extra" id="qExtraWrap" hidden>
+          <label class="q-extralabel" id="qExtraLabel" for="qExtra"></label>
+          <div class="q-input-shell">
+            <input class="q-input" id="qExtra" type="text" autocomplete="off" enterkeyhint="done" spellcheck="false">
+            <span class="q-counter" id="qExtraCounter" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="q-actions">
+          <button class="btn-ghost" id="prevBtn" type="button"><span aria-hidden="true">←</span> <span id="prevLabel">上一题</span></button>
+          <div class="q-actions-right">
+            <button class="btn-skip" id="skipBtn" type="button">先保密</button>
+            <button class="btn btn-primary btn-next" id="nextBtn" type="button" disabled><span id="nextLabel">下一题</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </article>
+      <p class="quiz-foot">不用想太久，心里的第一个答案就很好。</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="view result-view" data-view="result" id="resultView" hidden aria-labelledby="resultTitle">
+    <p class="masthead"><span class="rule"></span><span id="resultOverline">2027 · WISHLIST</span><span class="rule"></span></p>
+    <h2 class="result-title" id="resultTitle">你的 2027 心愿单</h2>
+    <p class="result-sub" id="resultSub"></p>
+    <article class="wish-card" id="wishCard">
+      <span class="paper-star paper-star-a" aria-hidden="true">✦</span>
+      <span class="paper-star paper-star-b" aria-hidden="true">✦</span>
+      <header class="wish-head">
+        <div>
+          <p class="wish-overline" id="wishOverline">NEW YEAR'S WISHLIST</p>
+          <h3 class="wish-title" id="wishTitle">你的 2027 心愿单</h3>
+          <p class="wish-date" id="wishDate"></p>
+        </div>
+        <div class="wish-seal" aria-hidden="true"><span>2027</span></div>
+      </header>
+      <ol class="wish-list" id="wishList"></ol>
+      <footer class="wish-foot">
+        <div class="wish-sign">—— <span id="wishSign">你的女孩</span></div>
+        <p class="wish-mark">2026 → 2027 · 认真收好的心愿</p>
+      </footer>
+    </article>
+    <div class="sign-row" id="signRow" hidden>
+      <label for="signInput">署名（选填）</label>
+      <div class="sign-shell"><span aria-hidden="true">——</span><input id="signInput" type="text" maxlength="12" autocomplete="off" placeholder="签上你的名字"></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-primary btn-wide" id="primaryAction" type="button"></button>
+      <div class="result-actions-row">
+        <button class="btn btn-secondary" id="saveCardBtn" type="button">保存心愿卡</button>
+        <button class="btn btn-secondary" id="copyTextBtn" type="button">复制文字版</button>
+      </div>
+    </div>
+    <p class="share-note" id="shareNote"></p>
+    <div class="result-foot"><span id="resultFootSign"></span></div>
+  </section>
+</main>
+
+<!-- image preview -->
+<div class="modal" id="cardModal" hidden>
+  <div class="modal-backdrop" data-close="cardModal"></div>
+  <div class="modal-panel modal-card" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <button class="modal-close" type="button" aria-label="关闭" data-close="cardModal">×</button>
+    <h3 class="modal-title" id="cardModalTitle">她的 2027 心愿单</h3>
+    <div class="card-preview"><img id="cardImage" alt="2027 心愿单图片"></div>
+    <p class="modal-hint">长按图片保存到相册，或点下方按钮下载。</p>
+    <a class="btn btn-primary btn-wide" id="downloadCard" download="2027-wishlist.jpg" href="#">下载心愿卡</a>
+  </div>
+</div>
+
+<!-- copy fallback -->
+<div class="modal" id="copyModal" hidden>
+  <div class="modal-backdrop" data-close="copyModal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <button class="modal-close" type="button" aria-label="关闭" data-close="copyModal">×</button>
+    <h3 class="modal-title" id="copyModalTitle">复制回传链接</h3>
+    <p class="modal-hint" id="copyModalHint">长按下面的链接复制，然后去微信粘贴发给 TA。</p>
+    <div class="copy-area"><textarea id="copyLink" rows="4" readonly aria-label="回传链接"></textarea></div>
+    <button class="btn btn-primary btn-wide" id="copyAgainBtn" type="button">再试一次复制</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*__SCRIPT__*/
+</script>
+</body>
+</html>
