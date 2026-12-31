@@ -2199,7 +2199,7 @@ body[data-view="result"] .moon {
 
   var CONFIG = {
     year: 2027,
-    toName: "",          // 她的名字或昵称，例如 "宝宝"；留空时用 "亲爱的你"
+    toName: "宝宝",      // 她的名字或昵称；留空时用 "亲爱的你"
     fromName: "",        // 你的名字或署名，例如 "阿凌"；留空时用 "爱你的我"
     defaultSign: "你的女孩"
   };
@@ -2933,7 +2933,7 @@ body[data-view="result"] .moon {
     state.view = name;
     window.scrollTo(0, 0);
     if (name === "landing") document.title = "跨年心愿来信 · 想更懂你一点";
-    else if (name === "letter") document.title = "写给亲爱的你 · 跨年心愿来信";
+    else if (name === "letter") document.title = "写给" + (CONFIG.toName || "亲爱的你") + " · 跨年心愿来信";
     else if (name === "quiz") document.title = "跨年心愿来信 · 小问答";
   }
 
